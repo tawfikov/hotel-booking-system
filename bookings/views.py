@@ -35,6 +35,8 @@ def login_view(request):
                 'message': 'Invalid username or password.'
             })
     else:
+        if 'next' in request.GET:
+            messages.error(request, "You must sign in or register to make a reservation.")
         return render(request, 'bookings/login.html')
     
 def logout_view(request):
@@ -165,8 +167,9 @@ def hotel_rooms(request, hotel_id):
         'hotel': hotel,
         })
 
-@login_required
+@login_required(login_url='login')
 def book_room(request, room_id):
+
     #Get the room to be booked and the logged in user
     room = get_object_or_404(Rooms, id=room_id)
     user = request.user
@@ -215,6 +218,9 @@ def user(request):
     user = request.user
     today = timezone.now().date()
     reservations = Reservations.objects.filter(user=user).order_by('-created_at')
+
+    if not reservations:
+        messages.info(request, "You have no bookings yet.")
     #Check if the reservation is cancelable in order to activate/deactivate the cancel button
     for reservation in reservations:
         reservation.cancelable = reservation.status != 'Canceled' and reservation.check_in > today

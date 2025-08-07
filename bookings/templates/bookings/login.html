@@ -4,6 +4,12 @@
 
 <div class="container mt-4 mb-4">
     <h2>Login</h2>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
     <p>Please enter your username and password to log in.</p>   
     {% if message %}
         <div>{{ message }}</div>

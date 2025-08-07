@@ -9,7 +9,9 @@
             <div class="alert alert-success">{{ message }}</div>
         {% endfor %}
     {% endif %}
-
+    {% if not reservations %}
+        <div class="alert alert-info">You have no bookings yet.</div>
+    {% endif %}
     {% for reservation in reservations %}
         <div class="card mb-3">
             <div class="card-body">

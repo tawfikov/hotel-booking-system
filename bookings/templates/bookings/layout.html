@@ -36,13 +36,14 @@
                             <li><a class="nav-link text-light" href="{% url 'register' %}">Resgister</a></li>
                         {% endif %}
                     </ul>
-                    
-                        <form class="d-flex" role="search" method="GET" action="{% url 'search_hotels' %}">
+                    <div class="d-flex"  style="max-width: 400px; width: 100%; position: relative;">
+                        <form class="d-flex w-100 position-relative" role="search" method="GET" action="{% url 'search_hotels' %}">
                             {% csrf_token %}
                             <input id='searchBar' class="form-control me-2" name="q" type="search" placeholder="Search" aria-label="Search"/>
                             <button class="btn btn-outline-light" type="submit">Search</button>
-                            <div id="searchDropdown" class="dropdown-menu w-100" style="display:none; position: absolute; z-index: 1000; top: 100%;"></div>
+                            <div id="searchDropdown" class="dropdown-menu" style="display:none; position: absolute; z-index: 1000; top: 100%;"></div>
                         </form>
+                    </div>
                 </div>
             </div>
         </nav>
