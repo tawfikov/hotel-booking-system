@@ -1,0 +1,53 @@
+{% extends "bookings/layout.html" %}
+
+{% block body %}
+<div class="container mt-4 mb-4">
+    {% if search %}
+        <h2 class="mt-4 mb-4">Search Results</h2>
+        <p>Search results for "{{ q }}".</p>
+    {% else %}
+        <h2>Available Hotels</h2>
+        <form action="{% url 'all_hotels' %}" method="GET" class="hotelLocation mb-3">
+            {% csrf_token %}
+            <select name ="location" class="form-select mb-3" onchange="this.form.submit()">
+                <option value=""  value="" {% if not selected %} selected {% endif %}>All cities</option>
+                {% for location in locations %}
+                    <option value="{{ location }}" {% if location == selected %} selected {% endif %}>{{ location }}</option>
+                {% endfor %}
+            </select>
+        </form>
+        <p>Explore our selection of hotels available for booking.</p>
+    {% endif %}
+    {% if not hotels %}
+        <div class="alert alert-info" role="alert">
+            No hotels available at the moment. Please check back later.
+        </div>
+    {% endif %}
+
+    {% if hotels %}
+        <div class="row">
+            {% for hotel in hotels %}
+                <div class="col-12 mb-4 mr-3 " style="width: 50rem; max-width: 100%;">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">{{ hotel.name }}</h3>
+                            {% if hotel.image %}
+                            <img src="{{ hotel.image }}" class="img-fluid rounded shadow-sm mb-3" alt="{{ hotel.name }}" style="max-width: 400px; max-height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <p class="card-text">
+                                <i class="bi bi-geo-alt-fill "></i> {{ hotel.location }}
+                            </p>
+                            <p class="card-text">{{ hotel.description }}</p>
+                            <form method="GET" action="{% url 'hotel_rooms' hotel.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success"><i class="bi bi-bookmark"></i> Book a Room</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "bookings/layout.html" %}
+
+{% block body %}
+<div class="container mt-4 mb-4">
+    <h3 class="mt-4">Available rooms in {{ location }}</h3>
+    {% if room_totals %}
+    {% for room, price in room_totals %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title " style="font-weight: bold;">{{ room.hotel.name }}</h5>
+                <p class="card-text">{{ room.type }}</p>
+                {% if room.hotel.image %}
+                    <img 
+                        src="{{ room.hotel.image }}" 
+                        class="img-fluid rounded shadow-sm mb-3" 
+                        alt="{{ room.hotel.name }}" 
+                        style="max-width: 400px; max-height: 200px; object-fit: cover;">
+                {% endif %}
+                <p class="card-text">Available {{ room.available_count }} Rooms.</p>
+                <p class="card-text">
+                   Price: {{ room.price_per_night }} EGP per night <br>
+                    <span style="font-size: large; font-weight: bold;">Total: {{ price }} EGP for {{ nights }} nights</span>
+                </p>
+                <form action="{% url 'book_room' room.id %}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="checkin" value="{{ checkin }}">
+                    <input type="hidden" name="checkout" value="{{ checkout }}">
+                    <input type="hidden" name="no_of_guests" value="{{ no_of_guests }}">
+                    <input type="hidden" name="total_price" value="{{ price }}"> 
+                    <button type="submit" class="btn btn-success">Book Now</button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+    {% else %}
+        <div class="alert alert-info">No rooms available for the selected criteria.</div>
+    {% endif %}
+</div>
+{% endblock %}

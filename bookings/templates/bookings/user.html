@@ -1,0 +1,37 @@
+{% extends "bookings/layout.html" %}
+{% block body %}
+<div class="container mt-4 mb-4">
+    <h2>Hello, {{ user.username }}</h2>
+    <p>Welcome to your booking dashboard. Here you can manage your bookings.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% for reservation in reservations %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4>{{ reservation.user.username }}</h4>
+                <h5 class="card-title">{{ reservation.room.hotel.name }}</h5>
+                <p class="card-text">Room Type: {{ reservation.room.type }}</p>
+                <p class="card-text">Check-in: {{ reservation.check_in }}</p>
+                <p class="card-text">Check-out: {{ reservation.check_out }}</p>
+                <p class="card-text">Total: {{ reservation.total_price }} EGP</p>
+                <p class="card-text">Status: {{ reservation.status }}</p>
+
+                <form action="{% url 'cancel_reservation' reservation.id %}" method="POST">
+                    {% csrf_token %}
+                    {% if reservation.cancelable %}
+                        <input type="hidden" name="reservation_id" value="{{ reservation.id }}">
+                        <button type="submit" class="btn btn-danger">Cancel Booking</button>
+                    {% else %}
+                        <button type="button" class="btn btn-secondary" disabled>Cancel</button>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

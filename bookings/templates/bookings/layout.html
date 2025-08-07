@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Hotel Booking</title>
+        <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+        crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <link rel="stylesheet" href="{% static 'bookings/styles.css' %}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg bg-primary navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand ms-3" href="{% url 'index' %}">Hotel Booking</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" 
+                    aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mr-auto">
+                        <li><a class="nav-link text-light" href="{% url 'all_hotels' %}">Hotels</a></li>
+                        {% if user.is_authenticated %}
+                            <li><a class="nav-link text-light" href="{% url 'user' %}">Dashboard</a></li>
+                            <li><a class="nav-link text-light" href="{% url 'logout' %}">Logout</a></li>
+                        {% else %}
+                            <li><a class="nav-link text-light" href="{% url 'login' %}">Login</a></li>
+                            <li><a class="nav-link text-light" href="{% url 'register' %}">Resgister</a></li>
+                        {% endif %}
+                    </ul>
+                    
+                        <form class="d-flex" role="search" method="GET" action="{% url 'search_hotels' %}">
+                            {% csrf_token %}
+                            <input id='searchBar' class="form-control me-2" name="q" type="search" placeholder="Search" aria-label="Search"/>
+                            <button class="btn btn-outline-light" type="submit">Search</button>
+                            <div id="searchDropdown" class="dropdown-menu w-100" style="display:none; position: absolute; z-index: 1000; top: 100%;"></div>
+                        </form>
+                </div>
+            </div>
+        </nav>
+        {% block body %}
+        {% endblock %}
+        <script src="{% static 'bookings/dropdown.js' %}"></script>
+    </body>
+</html>

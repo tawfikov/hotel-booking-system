@@ -1,0 +1,30 @@
+{% extends "bookings/layout.html" %}
+{% load static %}
+{% block body %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body"> 
+            <h1 class="card-title">Welcome to Hotel Booking</h1>
+            <p>Find the best hotels for your stay.</p> <br>
+            <form method="POST" action="{% url 'search' %}">
+                {% csrf_token %}
+                <label for="location" class="form-label">City</label>
+                <select name ="location" required class="form-select mb-3">
+                    <option value="" disabled selected>Select a location</option>
+                    {% for location in locations %}
+                        <option value="{{ location }}">{{ location }}</option>
+                    {% endfor %}
+                </select>
+                <label for="checkin" class="form-label">Check-in date</label>
+                <input type="date" required name="checkin" class="form-control mb-3">
+                <label for="checkout" class="form-label">Check-out date</label>
+                <input type="date" required name="checkout" class="form-control mb-3">
+                <label for="guests" required class="form-label">Number of guests</label>
+                <input type="number" required min="1" max="5" name="no_of_guests" placeholder="up to 5" class="form-control mb-3">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="{% static 'bookings/bookings.js' %}"></script>
+{% endblock %}

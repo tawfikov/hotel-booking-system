@@ -1,0 +1,49 @@
+{% extends "bookings/layout.html" %}
+{% load static %}
+{% block body %}
+<div class="container row d-flex justify-content-center gap-5 mt-4">
+
+    <div class="card col-md-6">
+            <div class="card-body">
+                <h1 class="card-title">{{ hotel.name }}</h1>
+                {% if hotel.image %}
+                <img src="{{ hotel.image }}" class="img-fluid rounded shadow-sm mb-3" alt="{{ hotel.name }}" style="max-width: 400px; max-height: 200px; object-fit: cover;">
+                {% endif %}
+                <p class="card-text">
+                    <i class="bi bi-geo-alt-fill "></i> {{ hotel.location }}
+                </p>
+                <p class="card-text">{{ hotel.description }}</p>
+                
+            </div>
+        </div>
+
+
+    <div class="card shadow-sm col-md-3">
+        <div class="card-body"> 
+            <form method="POST" action="{% url 'search' %}">
+                {% csrf_token %}
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="hidden" name="hotel_id" value="{{ hotel.id }}">
+                        <label for="checkin" class="form-label">Check-in</label>
+                        <input type="date" required name="checkin" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="checkout" class="form-label">Check-out</label>
+                        <input type="date" required name="checkout" class="form-control">
+                    </div>
+                </div>
+
+                 <div class="mb-3">
+                    <label for="guests" class="form-label">Number of guests</label>
+                    <input type="number" required min="1" max="5" name="no_of_guests" placeholder="up to 5" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+    </div>
+
+        
+</div>
+<script src="{% static 'bookings/bookings.js' %}"></script>
+{% endblock %}

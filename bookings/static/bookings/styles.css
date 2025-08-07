@@ -1,0 +1,13 @@
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+.item:hover {
+    background-color: #2582c9;
+    color: white;
+}
